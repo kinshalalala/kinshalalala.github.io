@@ -1,53 +1,131 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>Weekly Bitcoin Briefing — 30 Nov 2026 (notes)</title>
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุป Bitcoin ประจำสัปดาห์ — 30 พ.ย. 2026 (บันทึก)</title>
 <style>
-body{font-family:Georgia,"Times New Roman",serif;max-width:46em;margin:2em auto;padding:0 1em;line-height:1.5;color:#111}
+body{font-family:"Sarabun","Noto Sans Thai","Thonburi","Tahoma",sans-serif;max-width:46em;margin:2em auto;padding:0 1em;line-height:1.5;color:#111}
 h1{font-size:1.6em;margin-bottom:.2em} h2{font-size:1.15em;border-bottom:1px solid #ccc;padding-bottom:.15em;margin-top:1.6em}
 .meta{color:#555;font-size:.9em} .headline{background:#f4f4f4;border-left:4px solid #555;padding:.6em .9em}
 nav{border:1px solid #ddd;padding:.5em 1em;margin:1em 0} nav ol{margin:.3em 0}
-a{color:#1a4f8a} code{font-size:.92em;background:#f2f2f2;padding:0 .2em}
+a{color:#1a4f8a;overflow-wrap:anywhere} code{font-size:.92em;background:#f2f2f2;padding:0 .2em}
 .dd{border:2px solid #7a4b00;background:#fff8ec;padding:.8em 1.2em;margin-top:2em;border-radius:6px}
 .dd h2{border:none;color:#7a4b00;margin-top:.3em}
 footer{margin-top:2em;font-size:.85em;color:#555;border-top:1px solid #ccc;padding-top:.5em}
-@media print{body{max-width:none;margin:0;font-size:10.5pt} nav{page-break-after:always} section,.dd{page-break-inside:avoid}
+@media print{body{max-width:none;margin:0;font-size:10.5pt} nav{page-break-after:always} section:not(.dd){page-break-inside:avoid} h2,h3{break-after:avoid}
 a{color:#000;text-decoration:none} a[href^="http"]::after{content:" <" attr(href) ">";font-size:8pt;color:#444;word-break:break-all}
 .dd{background:none}}
-</style></head><body>
+</style>
+</head>
+<body>
 <p style="font-family:system-ui,sans-serif;font-size:14px;margin:0 0 1.25em;"><a href="../bitcoin-update.html">← Bitcoin Update</a> &nbsp;·&nbsp; <a href="../index.html">Home</a></p>
-<h1>Weekly Bitcoin Briefing — 23–30 November 2026</h1>
-<p class="meta">Prepared 30 Nov 2026, ~08:00 ICT (UTC+7). Figures are as reported by the linked sources; figures labelled "my sum" or "my estimate" were computed by the author.</p>
-<p class="headline">BTC posted an eighth straight weekly loss to a ~$59.9k close as hot PCE data cemented a December Fed hike and ETFs bled $1.64B. On the dev side the post-quantum work got concrete: a SHRINCS security proof, a stack-size debate for PQ signatures, and a new Core DoS advisory.</p>
-<nav><strong>Contents</strong><ol><li><a href="#s1">Market &amp; macro</a></li><li><a href="#s2">ETF flows</a></li><li><a href="#s3">Mining: difficulty went up while miners shut down</a></li><li><a href="#s4">&quot;AI broke crypto&quot; rumours, and cryptographers organise</a></li><li><a href="#s5">Core 31.3/30.5: orphan-`inv` DoS fixed</a></li><li><a href="#s6">Wallet rebroadcast as a deanonymiser</a></li><li><a href="#s7">PQ signatures meet Script limits</a></li><li><a href="#s8">BIP process &amp; smaller items</a></li><li><a href="#s9">Taproot Assets flag day</a></li><li><a href="#s10">Regulation</a></li><li><a href="#week">Week ahead</a></li><li><a href="#dd">Deep dive: SHRINCS</a></li></ol></nav>
-<section id="s1"><h2>1. Market &amp; macro</h2><p>Coinbase's weekly close (00:00 UTC Mon = 07:00 ICT today) was <strong>$59,938.80</strong>, −2.0% on the week from $61,163.01. That is the eighth weekly loss in a row (Coinbase closes since 11 Oct). Secondary trackers put the intra-week range at about $57.2k–$64.5k. BTC retested ~$58k on Wed 25 Nov, when about $110M of longs were liquidated (Sentora via btctiming), and was ~$60.0k at 07:58 ICT (CoinGecko). The trigger was October PCE (20:30 ICT 25 Nov): headline 3.8% y/y and core 3.3% against 3.2% expected, with Q3 GDP revised to 4.3%. CME FedWatch then priced a 25 bp hike at the 8–9 Dec FOMC at ~97–98%. The 10-year yield ended at 4.94% (27 Nov, Treasury). The S&amp;P 500 rose 5.6% while BTC fell. Equities can price in nominal growth, but BTC pays no cash flow, so a higher policy path raises its opportunity cost directly and tightens the dollar funding behind leverage. With the hike priced, the Fed's 2027 guidance is the open question.
-<a href="https://www.bea.gov/data/personal-consumption-expenditures-price-index">BEA</a> · <a href="https://cointelegraph.com/markets/us-inflation-rises-december-fed-meeting-clouding-crypto-outlook">Cointelegraph</a> · <a href="https://www.coindaro.com/bitcoin-price-this-week-thanksgiving-23-27-november/">Coindaro</a> · <a href="https://dailyclose.com/bitcoin-daily-close">closes</a></p></section>
-<section id="s2"><h2>2. ETF flows</h2><p>Farside shows net outflows of −$569.7M (23 Nov), −$231.4M (24), −$453.0M (25) and −$389.0M (27); US markets were shut for Thanksgiving on the 26th. That sums to <strong>−$1,643.1M</strong> for the week (my sum), of which IBIT was −$1,341.5M. The streak is now eight sessions since the last inflow (+$7.9M on 16 Nov), and November's ~−$5.8B is reported as the worst month on record. Redemptions mean authorised participants selling actual BTC. Separately, MSCI drops Strategy (MSTR) at today's US close (04:00 ICT Tue). That forces index funds to sell MSTR shares (not BTC) and weakens Strategy's equity-funded buying.
-<a href="https://farside.co.uk/btc/">Farside</a> · <a href="https://www.coindesk.com/markets/2026/11/12/msci-is-dropping-strategy-from-its-index-and-the-exclusion-could-hit-its-bitcoin-buying-machine">CoinDesk on MSCI</a></p></section>
-<section id="s3"><h2>3. Mining: difficulty went up while miners shut down</h2><p>At block 977,760 (12:17 ICT 27 Nov) difficulty rose <strong>+7.61% to 145.09T</strong>, undoing most of the −9.1% cut on 14 Nov. Retargeting looks backward: the 7-day hashrate had rebounded to ~1,033 EH/s (Luxor), even though Glassnode reports hashrate −8% y/y, the first annual fall since the 2021 China ban. Hashprice was $29.36/PH/day on 23 Nov. Fees average ~0.0265 BTC/block (&lt;1% of revenue), and mempool.space quotes 1 sat/vB for every target, so the fee market gives miners no cushion. Holding fees and subsidy fixed, expected BTC per hash falls 7.08%. Mempool.space's very early estimate for the next retarget (height 979,776, ~00:55 ICT 13 Dec) is −10.1%, but it is only 18.6% into the epoch.
-<a href="https://mempool.space/api/v1/difficulty-adjustment">mempool.space</a> · <a href="https://cryptoslate.com/bitcoin-miners-are-shutting-down-machines-but-mining-just-got-even-harder/">CryptoSlate</a></p></section>
-<section id="s4"><h2>4. &quot;AI broke crypto&quot; rumours, and cryptographers organise</h2><p>After two weeks of unverified social-media claims (RSA-2048 factoring, signature attacks), 21 cryptographers launched the <strong>Cryptography Incident Review Group (CIRG)</strong>, which advises on disclosing breaks and planning resilience. Members include Boneh, Green, Heninger, Peikert, Lyubashevsky, May, Kalai and Vaikuntanathan. Its first statement is still "forthcoming", and it names no broken system. Coinbase (28 Nov) says it sees no immediate, practical AI threat. Scott Aaronson says a theoretical cryptanalysis result is coming but will not endanger deployed systems. For Bitcoin, factoring is irrelevant: authorisation rests on secp256k1 ECDLP (ECDSA/Schnorr) and SHA-256. The live risk is still Shor against exposed public keys. duncan0k's census at block 975,019 counts <strong>6.94M BTC (34.5%)</strong> in outputs whose key or script is already on chain, excluding P2TR.
-<a href="https://cirg.org/">cirg.org</a> · <a href="https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption">CoinDesk</a> · <a href="https://delvingbitcoin.org/t/3099">census</a></p></section>
-<section id="s5"><h2>5. Core 31.3/30.5: orphan-`inv` DoS fixed</h2><p>Since 29.0, every <code>inv</code> naming a stored orphan's wtxid made the node re-check all of that orphan's parents, and duplicates were not skipped. A peer could send an orphan with thousands of missing parents and then repeat its wtxid 50,000 times per <code>inv</code>, stalling block and transaction processing for over a dozen seconds per message. Core #35878 handles each announcement once per message. Affected: all 29.x (end of life, no fix), 30.x &lt; 30.5 and 31.x &lt; 31.3. 32.1 already has the fix. It was published immediately because the bug is "easily discoverable". Also: #36387 deprecates <code>encryptwallet</code>, since encrypting a wallet in place can't guarantee old plaintext keys are erased; create the wallet with a passphrase instead.
-<a href="https://bitcoinops.org/en/newsletters/2026/11/27/">Optech #433</a> · <a href="https://groups.google.com/g/bitcoindev">advisory thread</a></p></section>
-<section id="s6"><h2>6. Wallet rebroadcast as a deanonymiser</h2><p>ismaelsadeeq shows that Core's 12–36 h rebroadcast of unconfirmed wallet transactions is a deterministic signal. An attacker dusts a used address, makes sure the dust stays unconfirmed, and watches which node re-announces it; in his simulation this linked the address to the node 100% of the time. mzumsande argues the proposed fix #36482 only raises the cost. A replace-then-replace trick revives the planted tx, so he wants rebroadcast of <em>incoming</em> payments to be opt-in (#36398 + #36481).
-<a href="https://delvingbitcoin.org/t/3123">Delving 3123</a></p></section>
-<section id="s7"><h2>7. PQ signatures meet Script limits</h2><p>No standard PQ signature except isogeny schemes fits Tapscript's 520-byte stack-element limit. conduition (Core PR #36721, reference-counted stack elements) lists five options: chunking, blacklisting opcodes for big elements, optimised implementations, GSR's varops budget, or an isolated signature stack. ajtowns backs varops, or an isolated stack if scripts needn't manipulate signatures. Julian prefers shipping only BIP440 (leaf 0xC2, larger limits). Heilman suggests capping <code>OP_DUP</code> at 520 B, as BIP347 caps CAT. In a parallel thread, sipa's idea of committing PQ witness data inside each input's segwit witness (keeping wtxid as the sole identifier) gained a concrete proposal from conduition: a versioned, hash-chained "extensions" field that can be collapsed back to segwit for older peers.
-<a href="https://delvingbitcoin.org/t/3128">Delving 3128</a> · <a href="https://delvingbitcoin.org/t/2702">Delving 2702</a></p></section>
-<section id="s8"><h2>8. BIP process &amp; smaller items</h2><p>Murch revived his proposal to refresh the BIP editor team to three active editors, citing the PR backlog. Volunteers came forward, and Optech reports that Olaoluwa Osuntokun plans to step down at year end. Draft BIP333 (peer-chosen BIP324 short message IDs) was merged. Optech also covers a crash bug in CLN 0.12–26.06.7 via colliding <code>channel_id</code>s (fixed in 26.06.8) and LDK/LND penalty-transaction fixes.</p></section>
-<section id="s9"><h2>9. Taproot Assets flag day</h2><p>tapd v0.8.9 (25 Nov) changes the transition-proof format. Users must upgrade before block <strong>978,493</strong>, and asset channels must close (with the close confirmed) before then. Lightning Labs gives 2 Dec as the expected date; my estimate from the tip (978,135) is late 2 Dec to early 3 Dec ICT.
-<a href="https://github.com/lightninglabs/taproot-assets/releases">release</a></p></section>
-<section id="s10"><h2>10. Regulation</h2><p>CFTC staff (24 Nov ICT) said BTC, ETH and payment stablecoins can count, with haircuts, toward DCO/DCM/SEF one-year operating-expense resources, though not toward liquidity requirements. H.R. 8957, a statutory Strategic Bitcoin Reserve with a 20-year lock, is now eligible for a House floor vote, but Polymarket gives 4% for a reserve this year.
-<a href="https://www.theblock.co/news/regulation/2026-11-23-cftc-staff-bitcoin-ether-count-toward-derivatives-firms-operating-expenses-445435">CFTC (The Block)</a> · <a href="https://www.theblock.co/news/regulation/2026-11-25-house-committee-advances-strategic-bitcoin-reserve-bill-446778">H.R. 8957</a></p></section>
-
-<section id="week"><h2>Week ahead (ICT)</h2><ul><li>Tue 1 Dec 04:00, MSCI drops MSTR</li><li>Tue 22:00, JOLTS + ISM manufacturing</li><li>Wed 2 Dec 00:30, Optech Recap</li><li>Wed 2 Dec, Malaysia's first BTC ETF lists (per Coindaro)</li><li>~2–3 Dec, Taproot Assets block 978,493</li><li>Fri 4 Dec 20:30, US jobs report</li><li>Thu 10 Dec 02:00, FOMC decision</li><li>~13 Dec, difficulty retarget.</li></ul></section>
-<div class="dd" id="dd"><h2>Deep dive: SHRINCS, stateful hash-based signatures with a stateless safety net</h2><p><strong>Mechanism.</strong> A one-time signature (WOTS) signs each base-w digit d of a message digest by revealing the d-th element of a hash chain. A checksum stops a forger from simply hashing chains forward. WOTS+C (SPHINCS+C) instead grinds a counter until the checksum takes a fixed value, which saves chains. XMSS puts many OTS keys under a Merkle root, and the state q is the index of the next unused leaf. Signing twice with one OTS key reveals extra chain positions and enables forgery, so losing state is catastrophic. SHRINCS (Nick &amp; Kudinov) sets pk = H(pk₁, pk₂), where pk₁ is an <em>unbalanced</em> XMSS tree (leaf q at depth q, so the auth path is 16q bytes) and pk₂ is SLH-DSA. Signature size is min(292+16q, s_l) + 16 bytes; the extra 16 bytes are the other path's public key. At q = 1 that is 324 bytes. A seed-restored device sets state = LOST and only signs stateless. The current draft's stateless path is 5,776 bytes.</p>
-<p><strong>This week.</strong> Kudinov posted a draft EU-CMA proof. Because both paths share one hash function they can't be composed as black boxes, so each reduction simulates the other path. He also found an accounting gap: the tight SPHINCS+ theorem (HK22) ignores the &gt;2^72 hash calls its reduction makes at h = 63, which alone would cap security at ~2^−52. A "collection oracle" fixes this. The resulting bounds are 121.4–122.7 bits classically, and the quantum bound reaches 1 at 2^58.0–2^59.2 hash queries. They rest on three conjectures: an SM-DSPR bound, transfer of the collection-oracle lemma from ideal to concrete hashes, and WOTS+C's counter search always succeeding within 2^16. A Lean 4 formalisation is in progress. On SeedSigner-class boards, stateless signing took 1.9–7.7 s.</p>
-<p><strong>Trade-offs.</strong> You get tiny signatures only while a single device keeps state honestly. A cloned device, or signatures that were never broadcast (abandoned PSBTs, RBF), make "state from the chain" unsafe. The stateless fallback is what collides with the 520-byte stack limit (item 7).</p>
-<p><strong>Refs:</strong> <a href="https://delvingbitcoin.org/t/2158">Delving 2158</a> · <a href="https://github.com/SHRINCS/Security-Analysis">Security-Analysis</a> · <a href="https://eprint.iacr.org/2025/2203">ePrint 2025/2203</a> · <a href="https://eprint.iacr.org/2022/778">SPHINCS+C, ePrint 2022/778</a> · FIPS 205</p>
-<p><strong>Exercises.</strong>
-1. Find the stateful size at q = 1, 5, 20, and the q at which it stops beating 5,776 B. <em>Ans: 324, 388, 628 B. 292+16q ≥ 5,776 ⇒ q ≥ 343.</em>
-2. Why may a restored device not resume stateful signing at q = (spends seen on chain) + 1? <em>Hint: signed-but-unbroadcast transactions; OTS reuse.</em>
-3. Why does WOTS need a checksum, and what does WOTS+C trade to remove it? <em>Hint: the forger can only advance chains; the trade is signer grinding work (the 2^16 conjecture).</em>
-4. Why does a shared hash function block black-box composition of the two security proofs? <em>Hint: signing queries on one path leak evaluations useful against the other.</em>
-5. Which SHRINCS paths fit today's 520-byte element limit? <em>Ans (if pushed as one element): stateful while 308+16q ≤ 520, i.e. q ≤ 13; never stateless.</em></p></div>
-<footer>Primary sources: Delving Bitcoin, bitcoindev mailing list, Bitcoin Optech #433, Farside Investors, mempool.space, BEA, cirg.org, IACR ePrint. Not investment advice.</footer>
-</body></html>
+<h1>สรุป Bitcoin ประจำสัปดาห์ — 23–30 พฤศจิกายน 2026</h1>
+<p class="meta">จันทร์ 23 → จันทร์ 30 พฤศจิกายน 2026 (ICT)</p>
+<p class="headline"><strong>ประเด็นหลัก:</strong> BTC ปิดสัปดาห์แถว ~$59.9k และปรับลงเป็นสัปดาห์ที่ 8 ติดต่อกัน ตัวเลข PCE ที่สูงกว่าคาดทำให้ตลาดแทบแน่ใจว่า Fed จะขึ้นดอกเบี้ยในเดือนธันวาคม ขณะที่เงินไหลออกจาก ETF $1.64B ฝั่งนักพัฒนามีความคืบหน้าเรื่องการรับมือควอนตัม ทั้งบทพิสูจน์ความปลอดภัยของ SHRINCS และการถกเรื่องขนาดข้อมูลในสแตกสำหรับลายเซ็นต้านควอนตัม รวมถึงประกาศช่องโหว่ DoS ฉบับใหม่ของ Bitcoin Core</p>
+<nav aria-label="สารบัญ">
+<strong>สารบัญ</strong>
+<ol>
+<li><a href="#s1">ตลาดและเศรษฐกิจมหภาค</a></li>
+<li><a href="#s2">กระแสเงินใน ETF</a></li>
+<li><a href="#s3">การขุดยากขึ้นขณะที่ผู้ขุดปิดเครื่อง</a></li>
+<li><a href="#s4">ข่าวลือว่า AI เจาะระบบวิทยาการเข้ารหัสได้ และการรวมตัวของนักวิจัย</a></li>
+<li><a href="#s5">Core 31.3/30.5 แก้ช่องโหว่ DoS ในการประมวลผล <code>inv</code> ของธุรกรรมที่ยังขาดธุรกรรมต้นทาง</a></li>
+<li><a href="#s6">การเผยแพร่ธุรกรรมซ้ำอาจเปิดเผยว่าโหนดใดสัมพันธ์กับที่อยู่ใด</a></li>
+<li><a href="#s7">ลายเซ็นต้านควอนตัมติดข้อจำกัดของสคริปต์</a></li>
+<li><a href="#s8">กระบวนการ BIP และข่าวย่อย</a></li>
+<li><a href="#s9">กำหนดเปลี่ยนรูปแบบของ Taproot Assets</a></li>
+<li><a href="#s10">การกำกับดูแล</a></li>
+<li><a href="#week">สัปดาห์หน้า (ICT)</a></li>
+<li><a href="#dd">เจาะลึก SHRINCS</a></li>
+</ol>
+</nav>
+<section id="s1">
+<h2>1. ตลาดและเศรษฐกิจมหภาค</h2>
+<p>ราคาปิดสัปดาห์ของ Coinbase (วันจันทร์ 00:00 UTC = วันนี้ 07:00 ICT) อยู่ที่ <strong>$59,938.80</strong> ลดลง −2.0% จาก $61,163.01 เป็นสัปดาห์ที่ 8 ติดต่อกันที่ราคาลดลงตามราคาปิดของ Coinbase นับตั้งแต่ 11 ต.ค. แหล่งติดตามราคาอื่นประเมินกรอบระหว่างสัปดาห์ไว้ราว $57.2k–$64.5k วันพุธ 25 พ.ย. BTC กลับลงมาทดสอบระดับ ~$58k และสถานะซื้อถูกบังคับปิดราว $110M (Sentora ผ่าน btctiming) ก่อนอยู่ที่ ~$60.0k เวลา 07:58 ICT (CoinGecko)</p>
+<p>แรงกดดันมาจากดัชนีราคาการใช้จ่ายเพื่อการบริโภคส่วนบุคคล (PCE) เดือนตุลาคมที่ออกเวลา 20:30 ICT วันที่ 25 พ.ย. ดัชนีรวมเพิ่ม 3.8% เทียบกับปีก่อน ส่วนดัชนีพื้นฐานเพิ่ม 3.3% เทียบกับที่คาดไว้ 3.2% ขณะที่ GDP ไตรมาส 3 ปรับเป็น 4.3% หลังจากนั้น CME FedWatch สะท้อนโอกาส ~97–98% ที่คณะกรรมการนโยบายการเงินของ Fed (FOMC) จะขึ้นดอกเบี้ย 25 bp ในการประชุม 8–9 ธ.ค. อัตราผลตอบแทนพันธบัตรอายุ 10 ปีปิดที่ 4.94% (27 พ.ย. ข้อมูลจาก Treasury)</p>
+<p>S&amp;P 500 เพิ่มขึ้น 5.6% ขณะที่ BTC ลดลง ราคาหุ้นสะท้อนการเติบโตในรูปตัวเงินได้ แต่ BTC ไม่สร้างกระแสเงินสด แนวโน้มดอกเบี้ยนโยบายที่สูงขึ้นจึงเพิ่มต้นทุนค่าเสียโอกาสของการถือ BTC โดยตรง และทำให้เงินทุนดอลลาร์สำหรับการกู้มาลงทุนตึงตัวขึ้น เมื่อตลาดสะท้อนการขึ้นดอกเบี้ยไปแล้ว คำถามที่ยังเปิดอยู่คือ Fed จะส่งสัญญาณอย่างไรสำหรับปี 2027</p>
+<p><a href="https://www.bea.gov/data/personal-consumption-expenditures-price-index">BEA</a> · <a href="https://cointelegraph.com/markets/us-inflation-rises-december-fed-meeting-clouding-crypto-outlook">Cointelegraph</a> · <a href="https://www.coindaro.com/bitcoin-price-this-week-thanksgiving-23-27-november/">Coindaro</a> · <a href="https://dailyclose.com/bitcoin-daily-close">ราคาปิด</a></p>
+</section>
+<section id="s2">
+<h2>2. กระแสเงินใน ETF</h2>
+<p>Farside รายงานเงินไหลออกสุทธิ −$569.7M (23 พ.ย.), −$231.4M (24 พ.ย.), −$453.0M (25 พ.ย.) และ −$389.0M (27 พ.ย.) ตลาดสหรัฐฯ ปิดวันขอบคุณพระเจ้าเมื่อวันที่ 26 พ.ย. ยอดรวมทั้งสัปดาห์อยู่ที่ <strong>−$1,643.1M</strong> (ผลรวมที่ผู้เขียนคำนวณเอง) ในจำนวนนี้ IBIT อยู่ที่ −$1,341.5M เงินไหลออกต่อเนื่อง 8 วันทำการนับจากที่ไหลเข้าครั้งล่าสุด (+$7.9M เมื่อ 16 พ.ย.) มีรายงานว่ายอดเดือนพฤศจิกายนที่ ~−$5.8B เป็นเดือนที่แย่ที่สุดเท่าที่เคยบันทึกไว้ เมื่อมีการไถ่ถอน ผู้ร่วมดำเนินการที่ได้รับอนุญาตจะขาย BTC จริง</p>
+<p>อีกด้านหนึ่ง MSCI จะถอด Strategy (MSTR) ออกจากดัชนีเมื่อปิดตลาดสหรัฐฯ วันนี้ (วันอังคาร 04:00 ICT) กองทุนตามดัชนีจึงต้องขายหุ้น MSTR โดยไม่ต้องขาย BTC และความสามารถของ Strategy ในการระดมทุนผ่านหุ้นมาซื้อ BTC จะลดลง</p>
+<p><a href="https://farside.co.uk/btc/">Farside</a> · <a href="https://www.coindesk.com/markets/2026/11/12/msci-is-dropping-strategy-from-its-index-and-the-exclusion-could-hit-its-bitcoin-buying-machine">CoinDesk ว่าด้วย MSCI</a></p>
+</section>
+<section id="s3">
+<h2>3. การขุดยากขึ้นขณะที่ผู้ขุดปิดเครื่อง</h2>
+<p>ที่บล็อก 977,760 (12:17 ICT วันที่ 27 พ.ย.) ค่าความยากเพิ่ม <strong>+7.61% เป็น 145.09T</strong> หักล้างการปรับลง −9.1% เมื่อ 14 พ.ย. ไปเกือบทั้งหมด การปรับค่าความยากอิงข้อมูลย้อนหลัง โดยกำลังประมวลผลรวม (hashrate) ในช่วง 7 วันฟื้นขึ้นมาที่ ~1,033 EH/s (Luxor) ขณะที่ Glassnode รายงานว่า hashrate ลดลง −8% เทียบกับปีก่อน เป็นการลดลงรายปีครั้งแรกนับตั้งแต่จีนสั่งห้ามขุดในปี 2021</p>
+<p>รายได้ต่อหน่วยกำลังประมวลผล (hashprice) อยู่ที่ $29.36/PH/day เมื่อ 23 พ.ย. ค่าธรรมเนียมเฉลี่ยอยู่ที่ ~0.0265 BTC/block (&lt;1% ของรายได้) และ mempool.space ประเมินค่าธรรมเนียมไว้ที่ 1 sat/vB สำหรับทุกเป้าหมายการยืนยัน ค่าธรรมเนียมจึงแทบไม่ช่วยพยุงรายได้ของผู้ขุด หากค่าธรรมเนียมและรางวัลบล็อกส่วนที่ออกใหม่คงที่ ปริมาณ BTC ที่คาดว่าจะได้ต่อการคำนวณแฮชจะลดลง 7.08% ประมาณการเบื้องต้นของ mempool.space สำหรับการปรับรอบถัดไป (ความสูง 979,776 เวลา ~00:55 ICT วันที่ 13 ธ.ค.) อยู่ที่ −10.1% โดยรอบปัจจุบันเพิ่งผ่านไป 18.6%</p>
+<p><a href="https://mempool.space/api/v1/difficulty-adjustment">mempool.space</a> · <a href="https://cryptoslate.com/bitcoin-miners-are-shutting-down-machines-but-mining-just-got-even-harder/">CryptoSlate</a></p>
+</section>
+<section id="s4">
+<h2>4. ข่าวลือว่า AI เจาะระบบวิทยาการเข้ารหัสได้ และการรวมตัวของนักวิจัย</h2>
+<p>หลังมีข้ออ้างที่ยังไม่ได้รับการยืนยันบนสื่อสังคมออนไลน์อยู่ 2 สัปดาห์ ทั้งเรื่องการแยกตัวประกอบ RSA-2048 และการโจมตีลายเซ็น นักวิทยาการเข้ารหัส 21 คนได้ตั้ง <strong>Cryptography Incident Review Group (CIRG)</strong> เพื่อให้คำแนะนำเรื่องการเปิดเผยผลการเจาะระบบและการวางแผนรับมือ สมาชิกได้แก่ Boneh, Green, Heninger, Peikert, Lyubashevsky, May, Kalai และ Vaikuntanathan แถลงการณ์ฉบับแรกยังอยู่ในสถานะ “เตรียมเผยแพร่” และกลุ่มยังไม่ได้ระบุว่าระบบใดถูกเจาะ</p>
+<p>Coinbase ระบุเมื่อ 28 พ.ย. ว่ายังไม่พบภัยจาก AI ที่ทำได้จริงในระยะเฉพาะหน้า Scott Aaronson ระบุว่าจะมีผลการวิเคราะห์รหัสในเชิงทฤษฎีออกมา โดยระบบที่ใช้งานอยู่จะปลอดภัย สำหรับ Bitcoin การแยกตัวประกอบไม่เกี่ยวข้องกับการอนุมัติธุรกรรม ซึ่งอาศัยปัญหาลอการิทึมไม่ต่อเนื่องบนเส้นโค้งวงรี secp256k1 (ECDLP สำหรับ ECDSA/Schnorr) และ SHA-256 ความเสี่ยงที่ยังต้องจับตาคือการใช้อัลกอริทึมของ Shor กับกุญแจสาธารณะที่เปิดเผยแล้ว การสำรวจของ duncan0k ที่บล็อก 975,019 พบ <strong>6.94M BTC (34.5%)</strong> ในเอาต์พุตที่มีกุญแจหรือสคริปต์ปรากฏบนบล็อกเชนแล้ว โดยไม่นับ P2TR</p>
+<p><a href="https://cirg.org/">cirg.org</a> · <a href="https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption">CoinDesk</a> · <a href="https://delvingbitcoin.org/t/3099">ผลสำรวจ</a></p>
+</section>
+<section id="s5">
+<h2>5. Core 31.3/30.5 แก้ช่องโหว่ DoS ในการประมวลผล <code>inv</code> ของธุรกรรมที่ยังขาดธุรกรรมต้นทาง</h2>
+<p>ตั้งแต่รุ่น 29.0 เมื่อโหนดได้รับข้อความ <code>inv</code> ที่อ้างถึง wtxid ของธุรกรรมที่เก็บไว้แต่ยังขาดธุรกรรมต้นทาง โหนดจะตรวจธุรกรรมต้นทางทั้งหมดอีกครั้ง รวมถึงตรวจรายการซ้ำด้วย รายงานระบุว่าในกรณีที่ข้อความมี 50,000 รายการ การประมวลผลบล็อกและธุรกรรมอาจชะงักนานกว่าสิบสองวินาทีต่อข้อความ Core #35878 แก้โดยประมวลผลแต่ละรายการประกาศเพียงครั้งเดียวต่อข้อความ รุ่นที่ได้รับผลกระทบคือ 29.x ทั้งหมด (สิ้นสุดการสนับสนุนและไม่มีตัวแก้), 30.x &lt; 30.5 และ 31.x &lt; 31.3 ส่วน 32.1 มีตัวแก้แล้ว มีการเผยแพร่ประกาศทันทีเพราะข้อบกพร่องนี้ “ค้นพบได้ง่าย”</p>
+<p>นอกจากนี้ #36387 ระบุให้เลิกใช้ <code>encryptwallet</code> เพราะการเข้ารหัสกระเป๋าเงินที่มีอยู่ไม่รับประกันว่ากุญแจเดิมที่เก็บแบบไม่เข้ารหัสจะถูกลบหมด ให้ตั้งวลีรหัสผ่านตั้งแต่สร้างกระเป๋าเงิน</p>
+<p><a href="https://bitcoinops.org/en/newsletters/2026/11/27/">Optech #433</a> · <a href="https://groups.google.com/g/bitcoindev">กระทู้ประกาศช่องโหว่</a></p>
+</section>
+<section id="s6">
+<h2>6. การเผยแพร่ธุรกรรมซ้ำอาจเปิดเผยว่าโหนดใดสัมพันธ์กับที่อยู่ใด</h2>
+<p>ismaelsadeeq ชี้ว่าการที่ Core เผยแพร่ธุรกรรมที่ยังไม่ยืนยันของกระเป๋าเงินซ้ำในช่วง 12–36 ชั่วโมง เป็นสัญญาณที่มีแบบแผนแน่นอน ในการจำลองของเขา การเผยแพร่ธุรกรรมมูลค่าเล็กน้อยที่ยังไม่ยืนยันซ้ำทำให้เชื่อมโยงที่อยู่ที่เคยใช้แล้วกับโหนดได้ 100% ของกรณี mzumsande เห็นว่าข้อเสนอ #36482 เพียงเพิ่มต้นทุนในการโจมตี เพราะธุรกรรมเดิมอาจกลับมามีผลได้แม้ถูกแทนที่ไปแล้ว เขาจึงเสนอให้เผยแพร่ซ้ำเฉพาะเมื่อผู้ใช้เลือกเปิดใช้สำหรับรายการรับเงิน <em>ขาเข้า</em> (#36398 + #36481)</p>
+<p><a href="https://delvingbitcoin.org/t/3123">Delving 3123</a></p>
+</section>
+<section id="s7">
+<h2>7. ลายเซ็นต้านควอนตัมติดข้อจำกัดของสคริปต์</h2>
+<p>ลายเซ็นต้านควอนตัม (PQ) มาตรฐานมีเพียงกลุ่มที่ใช้ไอโซเจนีเท่านั้นที่ใส่ในสแตกของ Tapscript ได้ภายใต้เพดาน 520 ไบต์ต่อรายการ conduition (Core PR #36721 ว่าด้วยการนับจำนวนการอ้างอิงของรายการในสแตก) เสนอ 5 ทางเลือก ได้แก่ แบ่งข้อมูลเป็นส่วนย่อย ห้ามใช้บางคำสั่งกับรายการขนาดใหญ่ ปรับการทำงานให้มีประสิทธิภาพขึ้น ใช้โควตา varops ของ GSR หรือแยกสแตกสำหรับลายเซ็นโดยเฉพาะ</p>
+<p>ajtowns สนับสนุน varops หรือสแตกแยกหากสคริปต์ไม่จำเป็นต้องจัดการลายเซ็น Julian ต้องการนำออกใช้เฉพาะ BIP440 (โหนดใบ 0xC2 ที่ขยายเพดาน) Heilman เสนอให้จำกัด <code>OP_DUP</code> ที่ 520 B เช่นเดียวกับที่ BIP347 จำกัด CAT อีกกระทู้หนึ่งต่อยอดแนวคิดของ sipa ที่จะผูกข้อมูลพยาน PQ ไว้ในข้อมูลพยาน segwit ของแต่ละอินพุต โดยให้ wtxid เป็นตัวระบุเพียงตัวเดียว conduition เสนอช่อง “ส่วนขยาย” ที่มีเลขรุ่นและเชื่อมต่อกันด้วยแฮช โดยย่อกลับเป็นรูปแบบ segwit ได้สำหรับโหนดรุ่นเก่า</p>
+<p><a href="https://delvingbitcoin.org/t/3128">Delving 3128</a> · <a href="https://delvingbitcoin.org/t/2702">Delving 2702</a></p>
+</section>
+<section id="s8">
+<h2>8. กระบวนการ BIP และข่าวย่อย</h2>
+<p>Murch นำข้อเสนอปรับทีมบรรณาธิการ BIP ให้มีผู้ปฏิบัติงาน 3 คนกลับมาหารือ โดยชี้ว่ามีคำขอรวมการแก้ไข (PR) ค้างอยู่ มีผู้เสนอตัวเข้ามาช่วย และ Optech รายงานว่า Olaoluwa Osuntokun ตั้งใจลงจากตำแหน่งปลายปีนี้ ร่าง BIP333 ว่าด้วยตัวระบุข้อความแบบสั้นของ BIP324 ที่โหนดคู่สื่อสารเป็นผู้เลือก ถูกผนวกเข้าแล้ว Optech ยังกล่าวถึงข้อบกพร่องที่ทำให้ CLN 0.12–26.06.7 หยุดทำงานเมื่อ <code>channel_id</code> ชนกัน (แก้ใน 26.06.8) และการแก้ไขธุรกรรมลงโทษใน LDK/LND</p>
+</section>
+<section id="s9">
+<h2>9. กำหนดเปลี่ยนรูปแบบของ Taproot Assets</h2>
+<p>tapd v0.8.9 (25 พ.ย.) เปลี่ยนรูปแบบหลักฐานการเปลี่ยนสถานะ ผู้ใช้ต้องอัปเกรดก่อนบล็อก <strong>978,493</strong> และต้องปิดช่องทางสินทรัพย์ให้ธุรกรรมปิดช่องทางได้รับการยืนยันก่อนถึงบล็อกนั้น Lightning Labs คาดว่าจะถึงในวันที่ 2 ธ.ค. ส่วนประมาณการของผู้เขียนจากบล็อกล่าสุด (978,135) คือช่วงดึกวันที่ 2 ธ.ค. ถึงช่วงต้นวันที่ 3 ธ.ค. ตามเวลา ICT</p>
+<p><a href="https://github.com/lightninglabs/taproot-assets/releases">รุ่นที่เผยแพร่</a></p>
+</section>
+<section id="s10">
+<h2>10. การกำกับดูแล</h2>
+<p>เจ้าหน้าที่ CFTC ระบุเมื่อ 24 พ.ย. ตามเวลา ICT ว่า DCO/DCM/SEF สามารถนับ BTC, ETH และสเตเบิลคอยน์เพื่อการชำระเงินเป็นส่วนหนึ่งของทรัพยากรสำหรับค่าใช้จ่ายดำเนินงาน 1 ปีได้หลังหักส่วนลดมูลค่า แต่สินทรัพย์เหล่านี้ไม่นับรวมตามเกณฑ์สภาพคล่อง ร่างกฎหมาย H.R. 8957 ว่าด้วยทุนสำรอง Bitcoin เชิงยุทธศาสตร์และการล็อกไว้ 20 ปี สามารถเข้าสู่การลงมติในที่ประชุมสภาผู้แทนราษฎรได้แล้ว ขณะที่ Polymarket ให้โอกาสจัดตั้งทุนสำรองภายในปีนี้ที่ 4%</p>
+<p><a href="https://www.theblock.co/news/regulation/2026-11-23-cftc-staff-bitcoin-ether-count-toward-derivatives-firms-operating-expenses-445435">CFTC (The Block)</a> · <a href="https://www.theblock.co/news/regulation/2026-11-25-house-committee-advances-strategic-bitcoin-reserve-bill-446778">H.R. 8957</a></p>
+</section>
+<section id="week">
+<h2>สัปดาห์หน้า (ICT)</h2>
+<ul>
+<li>อังคาร 1 ธ.ค. 04:00 — MSCI ถอด MSTR ออกจากดัชนี</li>
+<li>อังคาร 22:00 — JOLTS (ข้อมูลตำแหน่งงานว่างและการหมุนเวียนแรงงาน) + ดัชนีภาคการผลิต ISM</li>
+<li>พุธ 2 ธ.ค. 00:30 — Optech Recap</li>
+<li>พุธ 2 ธ.ค. — ETF ของ BTC กองแรกในมาเลเซียเข้าจดทะเบียน (ตามรายงานของ Coindaro)</li>
+<li>~2–3 ธ.ค. — Taproot Assets ถึงบล็อก 978,493</li>
+<li>ศุกร์ 4 ธ.ค. 20:30 — รายงานการจ้างงานสหรัฐฯ</li>
+<li>พฤหัสบดี 10 ธ.ค. 02:00 — ผลการประชุม FOMC</li>
+<li>~13 ธ.ค. — ปรับค่าความยากในการขุด</li>
+</ul>
+</section>
+<section id="dd" class="dd">
+<h2>เจาะลึก SHRINCS — ลายเซ็นแบบแฮชที่เก็บสถานะ พร้อมทางสำรองแบบไม่เก็บสถานะ</h2>
+<p><strong>กลไก</strong> ลายเซ็นใช้ครั้งเดียว (WOTS) ลงนามให้กับเลขโดด d แต่ละหลักในฐาน w ของค่าแฮชข้อความ โดยเปิดเผยสมาชิกตัวที่ d ของสายโซ่แฮช ค่าเช็กซัมกันผู้ปลอมลายเซ็นจากการนำค่าที่เปิดเผยไปคำนวณแฮชต่อเพื่อปลอมลายเซ็น WOTS+C (SPHINCS+C) ใช้วิธีลองเปลี่ยนตัวนับซ้ำจนได้ค่าเช็กซัมตามที่กำหนด จึงใช้สายโซ่น้อยลง XMSS รวมกุญแจใช้ครั้งเดียว (OTS) หลายชุดไว้ใต้ราก Merkle โดยสถานะ q คือดัชนีของโหนดใบถัดไปที่ยังไม่ได้ใช้ การลงนาม 2 ครั้งด้วยกุญแจ OTS เดิมจะเปิดเผยตำแหน่งเพิ่มในสายโซ่จนปลอมลายเซ็นได้ การสูญเสียสถานะจึงมีผลร้ายแรง</p>
+<p>SHRINCS (Nick และ Kudinov) กำหนด pk = H(pk₁, pk₂) โดย pk₁ เป็นโครงสร้างต้นไม้ XMSS แบบ <em>ไม่สมดุล</em> (โหนดใบ q อยู่ที่ความลึก q เส้นทางยืนยันจึงมีขนาด 16q ไบต์) และ pk₂ คือ SLH-DSA ลายเซ็นมีขนาด min(292+16q, s_l) + 16 ไบต์ ส่วนที่เพิ่ม 16 ไบต์คือกุญแจสาธารณะของอีกเส้นทาง เมื่อ q = 1 ลายเซ็นมีขนาด 324 ไบต์ อุปกรณ์ที่กู้คืนจากค่าตั้งต้นจะตั้ง state = LOST และลงนามได้เฉพาะแบบไม่เก็บสถานะ ร่างปัจจุบันใช้ลายเซ็นขนาด 5,776 ไบต์สำหรับเส้นทางนี้</p>
+<p><strong>ความคืบหน้าสัปดาห์นี้</strong> Kudinov เผยแพร่ร่างบทพิสูจน์ EU-CMA ว่าด้วยการต้านการปลอมลายเซ็นเมื่อผู้โจมตีเลือกข้อความให้ลงนามได้ ทั้งสองเส้นทางใช้ฟังก์ชันแฮชเดียวกัน จึงนำบทพิสูจน์มาประกอบกันแบบกล่องดำไม่ได้ การลดรูปของบทพิสูจน์แต่ละฝั่งจึงจำลองการทำงานของอีกเส้นทางด้วย เขายังพบช่องโหว่ในการนับจำนวนครั้งที่เรียกแฮช ทฤษฎีบทที่ให้ขอบเขตแบบแน่นของ SPHINCS+ (HK22) ไม่ได้นับการเรียกแฮช &gt;2^72 ครั้งในการลดรูปเมื่อ h = 63 ซึ่งเพียงอย่างเดียวจะจำกัดความปลอดภัยไว้ที่ ~2^−52 วิธี “collection oracle” แก้ปัญหานี้ได้</p>
+<p>ขอบเขตความปลอดภัยที่ได้อยู่ที่ 121.4–122.7 บิตในแบบจำลองคลาสสิก ส่วนขอบเขตควอนตัมขึ้นถึง 1 เมื่อเรียกแฮช 2^58.0–2^59.2 ครั้ง ผลนี้อาศัยข้อคาดการณ์ 3 ข้อ ได้แก่ ขอบเขต SM-DSPR การถ่ายโอนบทตั้งเรื่อง collection oracle จากฟังก์ชันแฮชอุดมคติไปยังฟังก์ชันแฮชที่ใช้จริง และการที่ WOTS+C ค้นค่าตัวนับสำเร็จเสมอภายใน 2^16 ครั้ง ขณะนี้กำลังจัดทำบทพิสูจน์เชิงรูปนัยด้วย Lean 4 บนบอร์ดระดับเดียวกับ SeedSigner การลงนามแบบไม่เก็บสถานะใช้เวลา 1.9–7.7 วินาที</p>
+<p><strong>ข้อแลกเปลี่ยน</strong> ลายเซ็นจะมีขนาดเล็กมากได้ตราบใดที่มีอุปกรณ์เพียงเครื่องเดียวและอุปกรณ์นั้นเก็บสถานะอย่างถูกต้อง หากมีการโคลนอุปกรณ์หรือมีลายเซ็นที่ยังไม่เคยเผยแพร่ (PSBT ที่เลิกใช้ หรือ RBF) การอนุมานสถานะจากข้อมูลบนบล็อกเชนจะไม่ปลอดภัย ส่วนเส้นทางสำรองแบบไม่เก็บสถานะติดเพดาน 520 ไบต์ต่อรายการในสแตก (ข้อ 7)</p>
+<p><strong>เอกสารอ้างอิง</strong> <a href="https://delvingbitcoin.org/t/2158">Delving 2158</a> · <a href="https://github.com/SHRINCS/Security-Analysis">Security-Analysis</a> · <a href="https://eprint.iacr.org/2025/2203">ePrint 2025/2203</a> · <a href="https://eprint.iacr.org/2022/778">SPHINCS+C, ePrint 2022/778</a> · FIPS 205</p>
+<h3>แบบฝึกหัด</h3>
+<ol>
+<li>หาขนาดลายเซ็นแบบเก็บสถานะเมื่อ q = 1, 5, 20 และหาค่า q ที่ขนาดไม่เล็กกว่า 5,776 B อีกต่อไป <em>คำตอบ: 324, 388, 628 B. 292+16q ≥ 5,776 ⇒ q ≥ 343.</em></li>
+<li>เพราะเหตุใดอุปกรณ์ที่กู้คืนแล้วจึงกลับมาลงนามแบบเก็บสถานะที่ q = (spends seen on chain) + 1 ไม่ได้ โดยนับจากรายการใช้จ่ายที่เห็นบนบล็อกเชนแล้วบวก 1? <em>คำใบ้: ธุรกรรมที่ลงนามแล้วแต่ยังไม่ได้เผยแพร่ และการใช้กุญแจ OTS ซ้ำ</em></li>
+<li>เพราะเหตุใด WOTS จึงต้องใช้ค่าเช็กซัม และ WOTS+C ต้องแลกกับอะไรเพื่อตัดค่าเช็กซัมออก? <em>คำใบ้: ผู้ปลอมลายเซ็นเดินหน้าไปตามสายโซ่ได้อย่างเดียว สิ่งที่ต้องแลกคือภาระของผู้ลงนามในการลองค่าซ้ำ (ข้อคาดการณ์ 2^16)</em></li>
+<li>เพราะเหตุใดการใช้ฟังก์ชันแฮชร่วมกันจึงทำให้นำบทพิสูจน์ความปลอดภัยทั้งสองมาประกอบกันแบบกล่องดำไม่ได้? <em>คำใบ้: การขอลายเซ็นจากเส้นทางหนึ่งเผยค่าที่ใช้โจมตีอีกเส้นทางได้</em></li>
+<li>เส้นทางใดของ SHRINCS อยู่ภายในเพดาน 520 ไบต์ต่อรายการในปัจจุบัน? <em>คำตอบ (เมื่อใส่ลายเซ็นทั้งชุดเป็นรายการเดียวในสแตก): แบบเก็บสถานะใช้ได้เมื่อ 308+16q ≤ 520 หรือ q ≤ 13 ส่วนแบบไม่เก็บสถานะใช้ไม่ได้เลย</em></li>
+</ol>
+</section>
+<footer>สรุป Bitcoin ประจำสัปดาห์ — 30 พ.ย. 2026</footer>
+</body>
+</html>
